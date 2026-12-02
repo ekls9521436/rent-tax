@@ -1,315 +1,750 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>租金扣繳與稅金計算機｜C.C.LIN (CCLIN)</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>租金扣繳與稅金計算機｜林佳麒 C.C.LIN｜住商不動產</title>
+  <link rel="canonical" href="https://ekls9521436.github.io/rent-tax/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23006837'/><text x='50' y='65' font-family='sans-serif' font-size='44' font-weight='bold' fill='white' text-anchor='middle'>CC</text></svg>">
-<style>
-:root{--p:#006837;--bg:#f4f7f5;--c:#fff;--t:#222;--m:#666;--b:#dce5df}
-*{box-sizing:border-box;font-family:-apple-system,"Noto Sans TC",sans-serif;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:16px;background:var(--bg);color:var(--t);display:flex;justify-content:center}
-.box{width:100%;max-width:460px;background:var(--c);border-radius:16px;padding:20px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
-.hd{text-align:center;border-bottom:1px solid var(--b);padding-bottom:12px;margin-bottom:14px}
-.hd h1{margin:0;font-size:20px;color:var(--p)}
-.tabs{display:grid;grid-template-columns:1fr 1fr;background:#eaf1ec;padding:4px;border-radius:10px;margin-bottom:14px}
-.tab{text-align:center;padding:10px 4px;font-size:13px;font-weight:700;border-radius:8px;cursor:pointer;color:var(--m);user-select:none}
-.tab.on{background:var(--p);color:#fff}
-.fg{margin-bottom:12px}label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-input,select{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--b);border-radius:10px;background:#fafcfb}
-.top-rent{background:#f7faf8;border:1px solid #cce3d5;border-radius:12px;padding:12px;margin-bottom:14px}
-.top-rent input{background:#fff;font-size:18px;font-weight:700;color:var(--p)}
-.field-note{margin-top:6px;font-size:11px;color:var(--m);line-height:1.5}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.lt-list{display:grid;gap:7px}
-.lt-item{padding:9px 12px;border:1px solid var(--b);border-radius:10px;background:#fafcfb;cursor:pointer;user-select:none}
-.lt-item.on{border-color:var(--p);background:#eef5f1}
-.lt-title{font-size:14px;font-weight:700;color:var(--t)}
-.lt-item.on .lt-title{color:var(--p)}
-.lt-sub{font-size:12px;color:#888;margin-top:3px;line-height:1.5}
-.rg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.ri{text-align:center;padding:11px;border:1px solid var(--b);border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;background:#fafcfb;user-select:none}
-.ri.on{border-color:var(--p);background:#eef5f1;color:var(--p)}
-.res{background:#f0f7f3;border:1px solid #cce3d5;border-radius:12px;padding:14px;margin-top:12px}
-.rm{text-align:center;padding-bottom:10px;border-bottom:1px dashed #b9d6c4}
-.rm .ti{font-size:13px;color:var(--m)}.rm .am{font-size:28px;font-weight:800;color:var(--p);margin:4px 0}
-.rd{margin-top:10px;font-size:13px;display:grid;gap:7px}
-.dr{display:flex;justify-content:space-between}.dr span:last-child{font-weight:700}
-.hl{border-top:1px dashed #b9d6c4;padding-top:7px;color:var(--p);font-size:14px}
-.tip{margin-top:10px;padding:9px 10px;background:#fff;border-radius:8px;font-size:12px;color:#333;line-height:1.5;border:1px solid var(--b)}
-.btn{display:block;width:100%;text-align:center;margin-top:14px;padding:12px;background:var(--p);color:#fff;text-decoration:none;font-weight:700;font-size:15px;line-height:1.45;border-radius:10px;transition:background .2s}
-.btn:hover{background:#00522b}
-.btn-sub{display:block;font-size:13px;font-weight:500;opacity:.92;margin-top:2px}
-.nt{text-align:center;font-size:11px;color:#888;margin-top:8px;line-height:1.45}
-</style>
+  <meta name="description" content="台北市中山區房仲林佳麒 C.C.LIN（小C）提供的免費租金扣繳與稅金計算機，支援公司租賃代扣所得稅 10%/20%、二代健保 2.11%、含稅未稅反推與公益出租人綜所稅試算。">
+
+  <!-- Open Graph 社群分享預覽設定（LINE / Facebook） -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="林佳麒 C.C.LIN｜住商不動產">
+  <meta property="og:title" content="租金扣繳與稅金計算機（含二代健保與公益出租人試算）｜小C">
+  <meta property="og:description" content="房東與企業租賃必備！一鍵算清 10% 租賃扣繳、2.11% 二代健保、含稅/未稅實拿反推及年度綜所稅差額。">
+  <meta property="og:url" content="https://ekls9521436.github.io/rent-tax/">
+  <meta property="og:image" content="https://ekls9521436.github.io/avatar.jpg">
+
+  <style>
+    :root {
+      --primary: #006837;
+      --accent-green: #73ae43;
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #555555;
+      --border: #dce5df;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px 22px 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+      height: fit-content;
+    }
+    .hd {
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .hd h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .hd p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .top-rent {
+      background: #f4f9f6;
+      border: 1.5px solid #cce3d5;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .top-rent label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 6px;
+    }
+    .top-rent input {
+      width: 100%;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1.5px solid #b8d8c5;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .top-rent input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .field-note {
+      margin-top: 7px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #eaf1ec;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .tab {
+      text-align: center;
+      padding: 9px 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--muted);
+      user-select: none;
+      transition: all 0.2s;
+    }
+    .tab.on {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 104, 55, 0.2);
+    }
+    .fg {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #333;
+    }
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #111;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fafcfb;
+    }
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .lt-list {
+      display: grid;
+      gap: 7px;
+    }
+    .lt-item {
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fafcfb;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+    .lt-item.on {
+      border-color: var(--primary);
+      background: #eef5f1;
+    }
+    .lt-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .lt-item.on .lt-title {
+      color: var(--primary);
+    }
+    .lt-sub {
+      font-size: 11.5px;
+      color: #777;
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+    .rg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .ri {
+      text-align: center;
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fafcfb;
+      user-select: none;
+      transition: all 0.15s;
+    }
+    .ri.on {
+      border-color: var(--primary);
+      background: #eef5f1;
+      color: var(--primary);
+    }
+    .res {
+      background: #f0f7f3;
+      border: 1.5px solid #cce3d5;
+      border-radius: 14px;
+      padding: 15px;
+      margin-top: 14px;
+    }
+    .rm {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #b9d6c4;
+    }
+    .rm .ti {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .rm .am {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 4px 0;
+    }
+    .rd {
+      margin-top: 10px;
+      font-size: 13px;
+      display: grid;
+      gap: 7px;
+    }
+    .dr {
+      display: flex;
+      justify-content: space-between;
+    }
+    .dr span:first-child {
+      color: #444;
+    }
+    .dr span:last-child {
+      font-weight: 700;
+      color: #111;
+    }
+    .hl {
+      border-top: 1px dashed #b9d6c4;
+      padding-top: 7px;
+      font-size: 14px;
+    }
+    .hl span:first-child, .hl span:last-child {
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .tip {
+      margin-top: 10px;
+      padding: 9px 10px;
+      background: #ffffff;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #333;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    .copy-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px;
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid #8fc174;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .copy-btn:hover {
+      background: #f4faf1;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-top: 14px;
+      padding: 13px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15.5px;
+      line-height: 1.45;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 104, 55, 0.2);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn:hover {
+      background: #00522b;
+      transform: translateY(-1px);
+    }
+    .btn-sub {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+    .nt {
+      text-align: center;
+      font-size: 11px;
+      color: #888;
+      margin-top: 12px;
+      line-height: 1.55;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(34, 34, 34, 0.92);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 999;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://ekls9521436.github.io/#agent",
+        "name": "林佳麒 C.C.LIN",
+        "alternateName": ["CCLIN", "cclin", "C.C.LIN", "C.C. Lin", "小C", "Go找房"],
+        "jobTitle": "不動產經紀營業員",
+        "identifier": "(108)登字第352811號",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "住商不動產 建國民生加盟店 / 豐陞不動產仲介經紀有限公司"
+        },
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "台北市中山區"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "TW",
+          "addressRegion": "台北市",
+          "addressLocality": "中山區",
+          "streetAddress": "建國北路二段107號"
+        },
+        "telephone": "+886-968-783-477",
+        "url": "https://ekls9521436.github.io/",
+        "image": "https://ekls9521436.github.io/avatar.jpg",
+        "sameAs": [
+          "https://www.instagram.com/cclin_realty",
+          "https://www.facebook.com/cclin.realty",
+          "https://www.youtube.com/@cclin_realty",
+          "https://vocus.cc/salon/cclin_realty",
+          "https://www.myhousingex.com.tw/agents/8LXXWRGR",
+          "https://e68.hbhousing.com.tw/index.php?page=1&broker=A813A068#House_List"
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "租金扣繳與稅金計算機",
+        "url": "https://ekls9521436.github.io/rent-tax/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "description": "提供公司租賃扣繳所得稅、二代健保補充保費、含稅/未稅實拿反推及房東年度綜所稅與公益出租人節稅差額試算。",
+        "author": {
+          "@id": "https://ekls9521436.github.io/#agent"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-<div class="box">
-  <div class="hd">
-    <h1>租金扣繳與稅金計算機</h1>
-  </div>
-
-  <div class="top-rent">
-    <label id="rent-label">單次給付租金金額 (元)</label>
-    <input type="text" inputmode="numeric" id="rent" value="0" oninput="handleRentInput(this)" onfocus="this.select()">
-    <div class="field-note" id="rent-note">※ 扣繳與二代健保依「單次給付金額」；季付或半年付請輸入單次給付金額</div>
-  </div>
-
-  <div class="tabs">
-    <div class="tab on" id="n1" onclick="sw(1)">公司租賃扣繳 (含/未稅)</div>
-    <div class="tab" id="n2" onclick="sw(2)">房東年度綜所稅試算</div>
-  </div>
-
-  <div id="p1">
-    <div class="fg">
-      <label>房東身分</label>
-      <div class="lt-list">
-        <div class="lt-item on" id="lt-local" onclick="slt('local')">
-          <div class="lt-title">本國個人房東(境内居住者)</div>
-          <div class="lt-sub">扣繳10%|單次稅額逾2,000元;二代健保2.11%|單次達20,000元</div>
-        </div>
-        <div class="lt-item" id="lt-foreign" onclick="slt('foreign')">
-          <div class="lt-title">非境内居住者(含外國籍非居住者)</div>
-          <div class="lt-sub">扣繳20%,無2,000元免扣門檻;健保依實際投保身分判定</div>
-        </div>
-        <div class="lt-item" id="lt-corp" onclick="slt('corp')">
-          <div class="lt-title">法人/公司房東(依法開立統一發票)</div>
-          <div class="lt-sub">開立發票免扣繳所得稅與二代健保;營業稅另依發票約定確認</div>
-        </div>
-      </div>
+  <div class="box">
+    <div class="hd">
+      <h1>租金扣繳與稅金計算機</h1>
+      <p>租賃扣繳、二代健保與房東綜所稅一鍵算清</p>
     </div>
-    <div class="rg">
-      <div class="ri on" id="o1" onclick="stm('inc')">● 租金已含稅</div>
-      <div class="ri" id="o2" onclick="stm('exc')">○ 租金未稅 (實拿)</div>
-    </div>
-    <div class="res">
-      <div class="rm">
-        <div class="ti" id="wt1">房東實際實拿淨額</div>
-        <div class="am" id="wa1">$0 元</div>
-      </div>
-      <div class="rd">
-        <div class="dr"><span>單次給付總額：</span><span id="wg">$0 元</span></div>
-        <div class="dr"><span id="wtl">代扣所得稅 (10%)：</span><span id="wt">$0 元</span></div>
-        <div class="dr"><span>代扣二代健保 (2.11%)：</span><span id="wn">$0 元</span></div>
-        <div class="dr hl"><span>租扣＋二代健保總金額：</span><span id="wd">$0 元</span></div>
-        <div class="dr hl"><span>房東實際實拿淨額：</span><span id="wnet">$0 元</span></div>
-      </div>
-      <div class="tip" id="wdead" style="color:#b45309;font-weight:600;text-align:center">※ 本國個人房東：承租公司應於次月 10 日前繳納扣繳稅款書</div>
-    </div>
-  </div>
 
-  <div id="p2" style="display:none">
+    <div class="top-rent">
+      <label id="rent-label">單次給付租金金額 (元)</label>
+      <input type="text" inputmode="numeric" id="rent" value="0" oninput="handleRentInput(this)" onfocus="this.select()">
+      <div class="field-note" id="rent-note">※ 扣繳與二代健保依「單次給付金額」；季付或半年付請輸入單次給付金額</div>
+    </div>
+
     <div class="tabs">
-      <div class="tab on" id="s1" onclick="sam('normal')">一般自然人出租</div>
-      <div class="tab" id="s2" onclick="sam('charity')">公益出租人 (1.5萬免稅)</div>
+      <div class="tab on" id="n1" onclick="sw(1)">公司租賃扣繳 (含/未稅)</div>
+      <div class="tab" id="n2" onclick="sw(2)">房東年度綜所稅試算</div>
     </div>
-    <div class="row">
-      <div class="fg"><label>預估適用邊際稅率</label>
-        <select id="art" onchange="ca()">
-          <option value="0.05">5% (59萬內)</option>
-          <option value="0.12" selected>12% (59~133萬)</option>
-          <option value="0.20">20% (133~266萬)</option>
-          <option value="0.30">30% (266~498萬)</option>
-          <option value="0.40">40% (498萬以上)</option>
-        </select>
+
+    <div id="p1">
+      <div class="fg">
+        <label>房東身分</label>
+        <div class="lt-list">
+          <div class="lt-item on" id="lt-local" onclick="slt('local')">
+            <div class="lt-title">本國個人房東（境內居住者）</div>
+            <div class="lt-sub">扣繳 10%（單次稅額逾 2,000 元）；二代健保 2.11%（單次達 20,000 元）</div>
+          </div>
+          <div class="lt-item" id="lt-foreign" onclick="slt('foreign')">
+            <div class="lt-title">非境內居住者（含外國籍非居住者）</div>
+            <div class="lt-sub">扣繳 20%，無 2,000 元免扣門檻；健保依實際投保身分判定</div>
+          </div>
+          <div class="lt-item" id="lt-corp" onclick="slt('corp')">
+            <div class="lt-title">法人／公司房東（依法開立統一發票）</div>
+            <div class="lt-sub">開立發票免扣繳所得稅與二代健保；營業稅另依發票約定確認</div>
+          </div>
+        </div>
       </div>
-      <div class="fg"><label>全年出租月數</label>
-        <select id="am" onchange="ca()">
-          <option value="12" selected>12 個月 (全年)</option>
-          <option value="11">11 個月</option>
-          <option value="10">10 個月</option>
-          <option value="9">9 個月</option>
-          <option value="8">8 個月</option>
-          <option value="7">7 個月</option>
-          <option value="6">6 個月</option>
-          <option value="5">5 個月</option>
-          <option value="4">4 個月</option>
-          <option value="3">3 個月</option>
-          <option value="2">2 個月</option>
-          <option value="1">1 個月</option>
-        </select>
+
+      <div class="rg">
+        <div class="ri on" id="o1" onclick="stm('inc')">● 租金已含稅</div>
+        <div class="ri" id="o2" onclick="stm('exc')">○ 租金未稅 (實拿)</div>
+      </div>
+
+      <div class="res">
+        <div class="rm">
+          <div class="ti" id="wt1">房東實際實拿淨額</div>
+          <div class="am" id="wa1">$0 元</div>
+        </div>
+        <div class="rd">
+          <div class="dr"><span>單次給付總額：</span><span id="wg">$0 元</span></div>
+          <div class="dr"><span id="wtl">代扣所得稅 (10%)：</span><span id="wt">$0 元</span></div>
+          <div class="dr"><span>代扣二代健保 (2.11%)：</span><span id="wn">$0 元</span></div>
+          <div class="dr hl"><span>租扣＋二代健保總金額：</span><span id="wd">$0 元</span></div>
+          <div class="dr hl"><span>房東實際實拿淨額：</span><span id="wnet">$0 元</span></div>
+        </div>
+        <div class="tip" id="wdead" style="color:#b45309;font-weight:600;text-align:center">※ 本國個人房東：承租公司應於次月 10 日前繳納扣繳稅款書</div>
       </div>
     </div>
-    <div class="res">
-      <div class="rm">
-        <div class="ti">預估增加稅負 (依所選邊際稅率估算)</div>
-        <div class="am" id="atax">$0 元</div>
+
+    <div id="p2" style="display:none">
+      <div class="tabs">
+        <div class="tab on" id="s1" onclick="sam('normal')">一般自然人出租</div>
+        <div class="tab" id="s2" onclick="sam('charity')">公益出租人 (1.5萬免稅)</div>
       </div>
-      <div class="rd">
-        <div class="dr"><span>全年總租金收入：</span><span id="ag">$0 元</span></div>
-        <div class="dr"><span>全年免稅額合計：</span><span id="ae">$0 元</span></div>
-        <div class="dr"><span>必要費用扣除 (43%)：</span><span id="ax">$0 元</span></div>
-        <div class="dr hl"><span>實際併入所得淨額：</span><span id="an">$0 元</span></div>
+      <div class="row">
+        <div class="fg">
+          <label>預估適用邊際稅率</label>
+          <select id="art" onchange="ca()">
+            <option value="0.05">5% (59萬內)</option>
+            <option value="0.12" selected>12% (59~133萬)</option>
+            <option value="0.20">20% (133~266萬)</option>
+            <option value="0.30">30% (266~498萬)</option>
+            <option value="0.40">40% (498萬以上)</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>全年出租月數</label>
+          <select id="am" onchange="ca()">
+            <option value="12" selected>12 個月 (全年)</option>
+            <option value="11">11 個月</option>
+            <option value="10">10 個月</option>
+            <option value="9">9 個月</option>
+            <option value="8">8 個月</option>
+            <option value="7">7 個月</option>
+            <option value="6">6 個月</option>
+            <option value="5">5 個月</option>
+            <option value="4">4 個月</option>
+            <option value="3">3 個月</option>
+            <option value="2">2 個月</option>
+            <option value="1">1 個月</option>
+          </select>
+        </div>
       </div>
-      <div class="tip" id="atip"></div>
+      <div class="res">
+        <div class="rm">
+          <div class="ti">預估增加稅負 (依所選邊際稅率估算)</div>
+          <div class="am" id="atax">$0 元</div>
+        </div>
+        <div class="rd">
+          <div class="dr"><span>全年總租金收入：</span><span id="ag">$0 元</span></div>
+          <div class="dr"><span>全年免稅額合計：</span><span id="ae">$0 元</span></div>
+          <div class="dr"><span>必要費用扣除 (43%)：</span><span id="ax">$0 元</span></div>
+          <div class="dr hl"><span>實際併入所得淨額：</span><span id="an">$0 元</span></div>
+        </div>
+        <div class="tip" id="atip"></div>
+      </div>
+    </div>
+
+    <button type="button" class="copy-btn" onclick="copyResult()">📋 複製試算結果（方便傳 LINE 核對）</button>
+
+    <a href="https://ekls9521436.github.io/" class="btn">
+      林佳麒 C.C.LIN（小C）｜住商不動產
+      <span class="btn-sub">有租賃稅務、資產活化或買賣規劃？點此諮詢 →</span>
+    </a>
+
+    <div class="nt">
+      ※ 本工具供快速試算參考（年度稅負為依所選邊際稅率估算，非完整累進級距試算）；正式申報依最新稅法、健保規定及契約為準<br>
+      林佳麒 C.C.LIN｜(108)登字第352811號｜住商不動產 建國民生加盟店
     </div>
   </div>
 
-  <a href="https://ekls9521436.github.io/" class="btn">
-    林佳麒 C.C.LIN (CCLIN)
-    <span class="btn-sub">聯繫｜試算諮詢 住商不動產</span>
-  </a>
-  <div class="nt">※ 本工具供快速試算參考（年度稅負為依所選邊際稅率估算，非完整累進級距試算）；正式申報依最新稅法、健保規定及契約為準</div>
-</div>
-<script>
-var lt='local',tm='inc',am='normal',activeTab=1;
+  <div class="toast" id="toast">已複製試算結果，可直接貼上分享！</div>
 
-function handleRentInput(el){
-  var v = el.value.replace(/[^0-9]/g, '');
-  if (v === '') {
-    v = '0';
-  } else if (v.length > 1) {
-    v = v.replace(/^0+/, '') || '0';
-  }
-  el.value = v;
-  calcAll();
-}
+  <script>
+    var lt = 'local', tm = 'inc', am = 'normal', activeTab = 1;
+    var summaryTab1 = '', summaryTab2 = '';
 
-function updateInputLabel(){
-  var lbl = document.getElementById('rent-label');
-  var note = document.getElementById('rent-note');
-  if (activeTab === 1) {
-    lbl.innerText = '單次給付租金金額 (元)';
-    note.innerHTML = '※ 扣繳與二代健保依「單次給付金額」；季付或半年付請輸入單次給付金額';
-  } else {
-    lbl.innerText = '每月租金金額 (元)';
-    note.innerHTML = '※ 年度試算假設每月給付一次，且所選出租月份均符合對應出租型態與資格';
-  }
-}
-
-function sw(n){
-  activeTab = n;
-  document.getElementById('p1').style.display=n==1?'block':'none';
-  document.getElementById('p2').style.display=n==2?'block':'none';
-  document.getElementById('n1').className=n==1?'tab on':'tab';
-  document.getElementById('n2').className=n==2?'tab on':'tab';
-  updateInputLabel();
-}
-
-function slt(v){lt=v;document.getElementById('lt-local').className=v=='local'?'lt-item on':'lt-item';document.getElementById('lt-foreign').className=v=='foreign'?'lt-item on':'lt-item';document.getElementById('lt-corp').className=v=='corp'?'lt-item on':'lt-item';cw()}
-function sam(m){am=m;document.getElementById('s1').className=m=='normal'?'tab on':'tab';document.getElementById('s2').className=m=='charity'?'tab on':'tab';ca()}
-function stm(m){tm=m;document.getElementById('o1').className=m=='inc'?'ri on':'ri';document.getElementById('o1').innerText=m=='inc'?'● 租金已含稅':'○ 租金已含稅';document.getElementById('o2').className=m=='exc'?'ri on':'ri';document.getElementById('o2').innerText=m=='exc'?'● 租金未稅 (實拿)':'○ 租金未稅 (實拿)';cw()}
-function f(n){return'$'+Math.floor(n).toLocaleString('zh-TW')+' 元'}
-function calcAll(){cw();ca()}
-
-function calcLocalFromGross(g){
-  var rawTx = Math.floor(g * 0.1);
-  var tx = rawTx > 2000 ? rawTx : 0;
-  var nh = g >= 20000 ? Math.floor(g * 0.0211) : 0;
-  var nt = g - tx - nh;
-  return { g: g, tx: tx, nh: nh, nt: nt };
-}
-
-function solveLocalFromNet(targetNet){
-  if (targetNet <= 0) {
-    return { g: 0, tx: 0, nh: 0, nt: 0 };
-  }
-  var lo = targetNet;
-  var hi = Math.max(targetNet, Math.ceil(targetNet / 0.8789) + 500);
-  while (calcLocalFromGross(hi).nt < targetNet) {
-    hi = hi * 2;
-  }
-  while (lo < hi) {
-    var mid = Math.floor((lo + hi) / 2);
-    if (calcLocalFromGross(mid).nt >= targetNet) {
-      hi = mid;
-    } else {
-      lo = mid + 1;
+    function handleRentInput(el) {
+      var v = el.value.replace(/[^0-9]/g, '');
+      if (v === '') {
+        v = '0';
+      } else if (v.length > 1) {
+        v = v.replace(/^0+/, '') || '0';
+      }
+      el.value = v;
+      calcAll();
     }
-  }
-  return calcLocalFromGross(lo);
-}
 
-function solveForeignFromNet(targetNet){
-  if (targetNet <= 0) {
-    return { g: 0, tx: 0, nh: 0, nt: 0 };
-  }
-  var g = Math.max(targetNet, Math.ceil(targetNet / 0.8));
-  var tx = Math.floor(g * 0.2);
-  while ((g - tx) < targetNet) {
-    g++;
-    tx = Math.floor(g * 0.2);
-  }
-  return { g: g, tx: tx, nh: 0, nt: g - tx };
-}
-
-function cw(){
-  var v = parseFloat(document.getElementById('rent').value) || 0;
-  var g = 0, tx = 0, nh = 0, nt = 0;
-
-  if (lt == 'corp') {
-    g = nt = v;
-    tx = 0;
-    nh = 0;
-    document.getElementById('wtl').innerText = '代扣所得稅 (0%)：';
-    document.getElementById('wdead').innerText = '※ 法人房東依法開立統一發票者免扣繳所得稅與二代健保；營業稅另依約定確認';
-  } else if (lt == 'foreign') {
-    document.getElementById('wtl').innerText = '代扣所得稅 (20%)：';
-    document.getElementById('wdead').innerText = '※ 非境內居住者：給付日起 10 日內完成扣繳申報；健保依實際投保身分判定';
-    if (tm == 'inc') {
-      g = v;
-      tx = Math.floor(g * 0.2);
-      nt = g - tx;
-    } else {
-      var resFor = solveForeignFromNet(v);
-      g = resFor.g;
-      tx = resFor.tx;
-      nh = resFor.nh;
-      nt = resFor.nt;
+    function updateInputLabel() {
+      var lbl = document.getElementById('rent-label');
+      var note = document.getElementById('rent-note');
+      if (activeTab === 1) {
+        lbl.innerText = '單次給付租金金額 (元)';
+        note.innerHTML = '※ 扣繳與二代健保依「單次給付金額」；季付或半年付請輸入單次給付金額';
+      } else {
+        lbl.innerText = '每月租金金額 (元)';
+        note.innerHTML = '※ 年度試算假設每月給付一次，且所選出租月份均符合對應出租型態與資格';
+      }
     }
-  } else {
-    document.getElementById('wtl').innerText = '代扣所得稅 (10%)：';
-    document.getElementById('wdead').innerText = '※ 本國個人房東：承租公司應於次月 10 日前繳納扣繳稅款書（單次給付達2萬計收二代健保）';
-    if (tm == 'inc') {
-      var resInc = calcLocalFromGross(v);
-      g = resInc.g;
-      tx = resInc.tx;
-      nh = resInc.nh;
-      nt = resInc.nt;
-    } else {
-      var resExc = solveLocalFromNet(v);
-      g = resExc.g;
-      tx = resExc.tx;
-      nh = resExc.nh;
-      nt = resExc.nt;
+
+    function sw(n) {
+      activeTab = n;
+      document.getElementById('p1').style.display = n == 1 ? 'block' : 'none';
+      document.getElementById('p2').style.display = n == 2 ? 'block' : 'none';
+      document.getElementById('n1').className = n == 1 ? 'tab on' : 'tab';
+      document.getElementById('n2').className = n == 2 ? 'tab on' : 'tab';
+      updateInputLabel();
     }
-  }
 
-  document.getElementById('wt1').innerText = tm == 'inc' ? '房東實際實拿淨額' : '承租方需編列給付總額';
-  document.getElementById('wa1').innerText = f(tm == 'inc' ? nt : g);
-  document.getElementById('wg').innerText = f(g);
-  document.getElementById('wt').innerText = f(tx);
-  document.getElementById('wn').innerText = f(nh);
-  document.getElementById('wd').innerText = f(tx + nh);
-  document.getElementById('wnet').innerText = f(nt);
-}
+    function slt(v) {
+      lt = v;
+      document.getElementById('lt-local').className = v == 'local' ? 'lt-item on' : 'lt-item';
+      document.getElementById('lt-foreign').className = v == 'foreign' ? 'lt-item on' : 'lt-item';
+      document.getElementById('lt-corp').className = v == 'corp' ? 'lt-item on' : 'lt-item';
+      cw();
+    }
 
-function ca(){
-  var r = parseFloat(document.getElementById('art').value) || 0.12;
-  var rn = parseFloat(document.getElementById('rent').value) || 0;
-  var m = parseInt(document.getElementById('am').value) || 12;
-  var g = rn * m;
-  var ex = am == 'charity' ? Math.min(g, 15000 * m) : 0;
-  var ae = Math.max(0, g - ex);
-  var xp = ae * 0.43;
-  var nt = Math.max(0, ae - xp);
-  var tx = nt * r;
+    function sam(m) {
+      am = m;
+      document.getElementById('s1').className = m == 'normal' ? 'tab on' : 'tab';
+      document.getElementById('s2').className = m == 'charity' ? 'tab on' : 'tab';
+      ca();
+    }
 
-  document.getElementById('atax').innerText = f(tx);
-  document.getElementById('ag').innerText = f(g);
-  document.getElementById('ae').innerText = f(ex);
-  document.getElementById('ax').innerText = f(xp);
-  document.getElementById('an').innerText = f(nt);
+    function stm(m) {
+      tm = m;
+      document.getElementById('o1').className = m == 'inc' ? 'ri on' : 'ri';
+      document.getElementById('o1').innerText = m == 'inc' ? '● 租金已含稅' : '○ 租金已含稅';
+      document.getElementById('o2').className = m == 'exc' ? 'ri on' : 'ri';
+      document.getElementById('o2').innerText = m == 'exc' ? '● 租金未稅 (實拿)' : '○ 租金未稅 (實拿)';
+      cw();
+    }
 
-  var ce = Math.min(g, 15000 * m);
-  var ct = Math.max(0, (g - ce) * 0.57 * r);
-  var df = Math.max(0, tx - ct);
-  document.getElementById('atip').innerHTML = am == 'normal'
-    ? '💡 <b>節稅提示：</b>一般出租扣 43% 費用；若所選 ' + m + ' 個月均符合<b>公益出租人</b>資格，依所選稅率估算每年可省綜所稅約 <b>' + f(df) + '</b>，符合條件者另可依規定適用房屋稅及地價稅優惠。'
-    : '💡 <b>公益出租人優勢：</b>假設所選 ' + m + ' 個月均符合資格，每屋每月享 15,000 元免稅額，超過部分再扣 43% 必要費用；符合條件者另可依規定適用房屋稅及地價稅優惠。';
-}
-updateInputLabel();
-calcAll();
-</script>
+    function f(n) {
+      return '$' + Math.floor(n).toLocaleString('zh-TW') + ' 元';
+    }
+
+    function calcAll() {
+      cw();
+      ca();
+    }
+
+    function calcLocalFromGross(g) {
+      var rawTx = Math.floor(g * 0.1);
+      var tx = rawTx > 2000 ? rawTx : 0;
+      var nh = g >= 20000 ? Math.floor(g * 0.0211) : 0;
+      var nt = g - tx - nh;
+      return { g: g, tx: tx, nh: nh, nt: nt };
+    }
+
+    function solveLocalFromNet(targetNet) {
+      if (targetNet <= 0) {
+        return { g: 0, tx: 0, nh: 0, nt: 0 };
+      }
+      var lo = targetNet;
+      var hi = Math.max(targetNet, Math.ceil(targetNet / 0.8789) + 500);
+      while (calcLocalFromGross(hi).nt < targetNet) {
+        hi = hi * 2;
+      }
+      while (lo < hi) {
+        var mid = Math.floor((lo + hi) / 2);
+        if (calcLocalFromGross(mid).nt >= targetNet) {
+          hi = mid;
+        } else {
+          lo = mid + 1;
+        }
+      }
+      return calcLocalFromGross(lo);
+    }
+
+    function solveForeignFromNet(targetNet) {
+      if (targetNet <= 0) {
+        return { g: 0, tx: 0, nh: 0, nt: 0 };
+      }
+      var g = Math.max(targetNet, Math.ceil(targetNet / 0.8));
+      var tx = Math.floor(g * 0.2);
+      while ((g - tx) < targetNet) {
+        g++;
+        tx = Math.floor(g * 0.2);
+      }
+      return { g: g, tx: tx, nh: 0, nt: g - tx };
+    }
+
+    function cw() {
+      var v = parseFloat(document.getElementById('rent').value) || 0;
+      var g = 0, tx = 0, nh = 0, nt = 0;
+      var ltName = '';
+
+      if (lt == 'corp') {
+        ltName = '法人／公司房東';
+        g = nt = v;
+        tx = 0;
+        nh = 0;
+        document.getElementById('wtl').innerText = '代扣所得稅 (0%)：';
+        document.getElementById('wdead').innerText = '※ 法人房東依法開立統一發票者免扣繳所得稅與二代健保；營業稅另依約定確認';
+      } else if (lt == 'foreign') {
+        ltName = '非境內居住者';
+        document.getElementById('wtl').innerText = '代扣所得稅 (20%)：';
+        document.getElementById('wdead').innerText = '※ 非境內居住者：給付日起 10 日內完成扣繳申報；健保依實際投保身分判定';
+        if (tm == 'inc') {
+          g = v;
+          tx = Math.floor(g * 0.2);
+          nt = g - tx;
+        } else {
+          var resFor = solveForeignFromNet(v);
+          g = resFor.g;
+          tx = resFor.tx;
+          nh = resFor.nh;
+          nt = resFor.nt;
+        }
+      } else {
+        ltName = '本國個人房東';
+        document.getElementById('wtl').innerText = '代扣所得稅 (10%)：';
+        document.getElementById('wdead').innerText = '※ 本國個人房東：承租公司應於次月 10 日前繳納扣繳稅款書（單次給付達2萬計收二代健保）';
+        if (tm == 'inc') {
+          var resInc = calcLocalFromGross(v);
+          g = resInc.g;
+          tx = resInc.tx;
+          nh = resInc.nh;
+          nt = resInc.nt;
+        } else {
+          var resExc = solveLocalFromNet(v);
+          g = resExc.g;
+          tx = resExc.tx;
+          nh = resExc.nh;
+          nt = resExc.nt;
+        }
+      }
+
+      document.getElementById('wt1').innerText = tm == 'inc' ? '房東實際實拿淨額' : '承租方需編列給付總額';
+      document.getElementById('wa1').innerText = f(tm == 'inc' ? nt : g);
+      document.getElementById('wg').innerText = f(g);
+      document.getElementById('wt').innerText = f(tx);
+      document.getElementById('wn').innerText = f(nh);
+      document.getElementById('wd').innerText = f(tx + nh);
+      document.getElementById('wnet').innerText = f(nt);
+
+      var modeStr = tm == 'inc' ? '租金已含稅' : '租金未稅（實拿）';
+      summaryTab1 =
+        '【公司租賃扣繳試算｜林佳麒 C.C.LIN】\n' +
+        '• 條件：' + ltName + '｜' + modeStr + '\n' +
+        '• 單次給付總額：' + f(g) + '\n' +
+        '• 代扣所得稅：' + f(tx) + '｜二代健保：' + f(nh) + '\n' +
+        '• 房東實拿淨額：' + f(nt) + '\n' +
+        '• 試算工具：https://ekls9521436.github.io/rent-tax/';
+    }
+
+    function ca() {
+      var r = parseFloat(document.getElementById('art').value) || 0.12;
+      var rn = parseFloat(document.getElementById('rent').value) || 0;
+      var m = parseInt(document.getElementById('am').value) || 12;
+      var g = rn * m;
+      var ex = am == 'charity' ? Math.min(g, 15000 * m) : 0;
+      var ae = Math.max(0, g - ex);
+      var xp = ae * 0.43;
+      var nt = Math.max(0, ae - xp);
+      var tx = nt * r;
+
+      document.getElementById('atax').innerText = f(tx);
+      document.getElementById('ag').innerText = f(g);
+      document.getElementById('ae').innerText = f(ex);
+      document.getElementById('ax').innerText = f(xp);
+      document.getElementById('an').innerText = f(nt);
+
+      var ce = Math.min(g, 15000 * m);
+      var ct = Math.max(0, (g - ce) * 0.57 * r);
+      var df = Math.max(0, tx - ct);
+      document.getElementById('atip').innerHTML = am == 'normal'
+        ? '💡 <b>節稅提示：</b>一般出租扣 43% 費用；若所選 ' + m + ' 個月均符合<b>公益出租人</b>資格，依所選稅率估算每年可省綜所稅約 <b>' + f(df) + '</b>，符合條件者另可依規定適用房屋稅及地價稅優惠。'
+        : '💡 <b>公益出租人優勢：</b>假設所選 ' + m + ' 個月均符合資格，每屋每月享 15,000 元免稅額，超過部分再扣 43% 必要費用；符合條件者另可依規定適用房屋稅及地價稅優惠。';
+
+      var typeStr = am == 'normal' ? '一般自然人出租' : '公益出租人（1.5萬免稅）';
+      var ratePct = Math.round(r * 100) + '%';
+      summaryTab2 =
+        '【房東年度綜所稅試算｜林佳麒 C.C.LIN】\n' +
+        '• 條件：' + typeStr + '｜月租 ' + f(rn) + ' × ' + m + ' 個月\n' +
+        '• 全年租金收入：' + f(g) + '｜併入所得淨額：' + f(nt) + '\n' +
+        '• 預估增加稅負（稅率 ' + ratePct + '）：' + f(tx) + '\n' +
+        '• 試算工具：https://ekls9521436.github.io/rent-tax/';
+    }
+
+    function copyResult() {
+      var text = activeTab === 1 ? summaryTab1 : summaryTab2;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(showToast);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast();
+      }
+    }
+
+    function showToast() {
+      var t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 2500);
+    }
+
+    updateInputLabel();
+    calcAll();
+  </script>
 </body>
 </html>
