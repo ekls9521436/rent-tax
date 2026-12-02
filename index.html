@@ -8,14 +8,6 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23006837'/><text x='50' y='65' font-family='sans-serif' font-size='44' font-weight='bold' fill='white' text-anchor='middle'>CC</text></svg>">
   <meta name="description" content="台北市中山區房仲林佳麒 C.C.LIN（小C）提供的免費租金扣繳與稅金計算機，支援公司租賃代扣所得稅 10%/20%、二代健保 2.11%、含稅未稅反推與公益出租人綜所稅試算。">
 
-  <!-- Open Graph 社群分享預覽設定（LINE / Facebook） -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="林佳麒 C.C.LIN｜住商不動產">
-  <meta property="og:title" content="租金扣繳與稅金計算機（含二代健保與公益出租人試算）｜小C">
-  <meta property="og:description" content="房東與企業租賃必備！一鍵算清 10% 租賃扣繳、2.11% 二代健保、含稅/未稅實拿反推及年度綜所稅差額。">
-  <meta property="og:url" content="https://ekls9521436.github.io/rent-tax/">
-  <meta property="og:image" content="https://ekls9521436.github.io/avatar.jpg">
-
   <style>
     :root {
       --primary: #006837;
@@ -681,10 +673,12 @@
       var modeStr = tm == 'inc' ? '租金已含稅' : '租金未稅（實拿）';
       summaryTab1 =
         '【租賃扣繳試算】\n' +
-        '• 條件：' + ltName + '｜' + modeStr + '\n' +
+        '• 條件：' + ltName + '\n' +
+        '• ' + modeStr + '\n\n' +
         '• 單次給付總額：' + f(g) + '\n' +
-        '• 代扣所得稅：' + f(tx) + '｜二代健保：' + f(nh) + '\n' +
-        '• 房東實拿淨額：' + f(nt) + '\n' +
+        '• 代扣所得稅：' + f(tx) + '\n' +
+        '• 二代健保：' + f(nh) + '\n\n' +
+        '• 房東實拿淨額：' + f(nt) + '\n\n' +
         '• 試算工具：https://ekls9521436.github.io/rent-tax/';
     }
 
@@ -715,10 +709,13 @@
       var typeStr = am == 'normal' ? '一般自然人出租' : '公益出租人（1.5萬免稅）';
       var ratePct = Math.round(r * 100) + '%';
       summaryTab2 =
-        '【房東年度綜所稅試算｜林佳麒 C.C.LIN】\n' +
-        '• 條件：' + typeStr + '｜月租 ' + f(rn) + ' × ' + m + ' 個月\n' +
-        '• 全年租金收入：' + f(g) + '｜併入所得淨額：' + f(nt) + '\n' +
-        '• 預估增加稅負（稅率 ' + ratePct + '）：' + f(tx) + '\n' +
+        '【房東年度綜所稅試算】\n' +
+        '• 條件：' + typeStr + '\n' +
+        '• 月租 ' + f(rn) + ' × ' + m + ' 個月\n\n' +
+        '• 全年租金收入：' + f(g) + '\n' +
+        '• 併入所得淨額：' + f(nt) + '\n' +
+        '• 適用邊際稅率：' + ratePct + '\n\n' +
+        '• 預估增加稅負：' + f(tx) + '\n\n' +
         '• 試算工具：https://ekls9521436.github.io/rent-tax/';
     }
 
