@@ -575,7 +575,7 @@
       ca();
     }
 
-function calcLocalFromGross(g) {
+    function calcLocalFromGross(g) {
       var rawTx = Math.floor(g * 0.1);
       var tx = rawTx > 2000 ? rawTx : 0;
       var nh = g >= 20000 ? Math.round(g * 0.0211) : 0;
@@ -607,7 +607,7 @@ function calcLocalFromGross(g) {
       if (targetNet <= 0) {
         return { g: 0, tx: 0, nh: 0, nt: 0 };
       }
-      var g = Math.max(targetNet, Math.ceil(targetNet / 0.8));
+      var g = Math.max(targetNet, Math.floor(targetNet / 0.8));
       var tx = Math.floor(g * 0.2);
       while ((g - tx) < targetNet) {
         g++;
@@ -671,6 +671,7 @@ function calcLocalFromGross(g) {
       document.getElementById('wnet').innerText = f(nt);
 
       var modeStr = tm == 'inc' ? '租金已含稅' : '租金未稅（實拿）';
+      var shareUrl1 = buildShareUrl(1);
       summaryTab1 =
         '【租賃扣繳試算】\n' +
         '• 條件：' + ltName + '\n' +
@@ -679,7 +680,7 @@ function calcLocalFromGross(g) {
         '• 代扣所得稅：' + f(tx) + '\n' +
         '• 二代健保：' + f(nh) + '\n\n' +
         '• 房東實拿淨額：' + f(nt) + '\n\n' +
-        '• 試算工具：https://ekls9521436.github.io/rent-tax/';
+        '• 試算明細連結：' + shareUrl1;
     }
 
     function ca() {
@@ -708,6 +709,7 @@ function calcLocalFromGross(g) {
 
       var typeStr = am == 'normal' ? '一般自然人出租' : '公益出租人（1.5萬免稅）';
       var ratePct = Math.round(r * 100) + '%';
+      var shareUrl2 = buildShareUrl(2);
       summaryTab2 =
         '【房東年度綜所稅試算】\n' +
         '• 條件：' + typeStr + '\n' +
@@ -716,7 +718,70 @@ function calcLocalFromGross(g) {
         '• 併入所得淨額：' + f(nt) + '\n' +
         '• 適用邊際稅率：' + ratePct + '\n\n' +
         '• 預估增加稅負：' + f(tx) + '\n\n' +
-        '• 試算工具：https://ekls9521436.github.io/rent-tax/';
+        '• 試算明細連結：' + shareUrl2;
+    }
+
+    function buildShareUrl(tabNum) {
+      var baseUrl = 'https://ekls9521436.github.io/rent-tax/';
+      var rentVal = document.getElementById('rent').value || '0';
+      var params = new URLSearchParams();
+      params.set('tab', tabNum);
+      params.set('r', rentVal);
+      if (tabNum === 1) {
+        params.set('lt', lt);
+        params.set('tm', tm);
+      } else {
+        params.set('am', am);
+        params.set('rt', document.getElementById('art').value);
+        params.set('m', document.getElementById('am').value);
+      }
+      return baseUrl + '?' + params.toString();
+    }
+
+    function loadFromUrl() {
+      var params = new URLSearchParams(window.location.search);
+      if (params.has('r')) {
+        var rVal = params.get('r').replace(/[^0-9]/g, '');
+        if (rVal !== '') {
+          document.getElementById('rent').value = rVal.replace(/^0+/, '') || '0';
+        }
+      }
+      if (params.has('lt')) {
+        var ltVal = params.get('lt');
+        if (ltVal === 'local' || ltVal === 'foreign' || ltVal === 'corp') {
+          slt(ltVal);
+        }
+      }
+      if (params.has('tm')) {
+        var tmVal = params.get('tm');
+        if (tmVal === 'inc' || tmVal === 'exc') {
+          stm(tmVal);
+        }
+      }
+      if (params.has('am')) {
+        var amVal = params.get('am');
+        if (amVal === 'normal' || amVal === 'charity') {
+          sam(amVal);
+        }
+      }
+      if (params.has('rt')) {
+        var rtEl = document.getElementById('art');
+        if ([].slice.call(rtEl.options).some(function (o) { return o.value === params.get('rt'); })) {
+          rtEl.value = params.get('rt');
+        }
+      }
+      if (params.has('m')) {
+        var mEl = document.getElementById('am');
+        if ([].slice.call(mEl.options).some(function (o) { return o.value === params.get('m'); })) {
+          mEl.value = params.get('m');
+        }
+      }
+      if (params.has('tab')) {
+        var tVal = parseInt(params.get('tab'), 10);
+        if (tVal === 1 || tVal === 2) {
+          sw(tVal);
+        }
+      }
     }
 
     function copyResult() {
@@ -740,6 +805,7 @@ function calcLocalFromGross(g) {
       setTimeout(function () { t.classList.remove('show'); }, 2500);
     }
 
+    loadFromUrl();
     updateInputLabel();
     calcAll();
   </script>
