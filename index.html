@@ -575,10 +575,10 @@
       ca();
     }
 
-    function calcLocalFromGross(g) {
+function calcLocalFromGross(g) {
       var rawTx = Math.floor(g * 0.1);
       var tx = rawTx > 2000 ? rawTx : 0;
-      var nh = g >= 20000 ? Math.floor(g * 0.0211) : 0;
+      var nh = g >= 20000 ? Math.round(g * 0.0211) : 0;
       var nt = g - tx - nh;
       return { g: g, tx: tx, nh: nh, nt: nt };
     }
@@ -587,20 +587,20 @@
       if (targetNet <= 0) {
         return { g: 0, tx: 0, nh: 0, nt: 0 };
       }
-      var lo = targetNet;
-      var hi = Math.max(targetNet, Math.ceil(targetNet / 0.8789) + 500);
-      while (calcLocalFromGross(hi).nt < targetNet) {
-        hi = hi * 2;
+      if (targetNet <= 19999) {
+        return { g: targetNet, tx: 0, nh: 0, nt: targetNet };
       }
-      while (lo < hi) {
-        var mid = Math.floor((lo + hi) / 2);
-        if (calcLocalFromGross(mid).nt >= targetNet) {
-          hi = mid;
-        } else {
-          lo = mid + 1;
+      for (var gTest = 20000; gTest <= 20009; gTest++) {
+        var resTest = calcLocalFromGross(gTest);
+        if (resTest.nt >= targetNet) {
+          return resTest;
         }
       }
-      return calcLocalFromGross(lo);
+      var g = Math.max(20010, Math.floor(targetNet / 0.8789));
+      while (calcLocalFromGross(g).nt < targetNet) {
+        g++;
+      }
+      return calcLocalFromGross(g);
     }
 
     function solveForeignFromNet(targetNet) {
